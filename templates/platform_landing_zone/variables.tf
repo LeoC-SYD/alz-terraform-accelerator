@@ -55,6 +55,23 @@ variable "subscription_ids" {
   }
 }
 
+variable "quadrigram" {
+  type        = string
+  default     = ""
+  nullable    = false
+  description = <<DESCRIPTION
+Optional 4-character lowercase alphanumeric customer/tenant identifier (quadrigram).
+
+When set, this value is exposed as the `$${quadrigram}` built-in replacement, available in `custom_replacements.names`. Recommended convention: place it after the workload, before the region (e.g. `rg-management-$${quadrigram}-$${starter_location_01}`).
+
+When left as an empty string (the default), the replacement substitutes to an empty string and existing configurations are unaffected.
+DESCRIPTION
+  validation {
+    condition     = var.quadrigram == "" || can(regex("^[a-z0-9]{4}$", var.quadrigram))
+    error_message = "The quadrigram must be exactly 4 lowercase alphanumeric characters (a-z, 0-9), or an empty string."
+  }
+}
+
 variable "root_parent_management_group_id" {
   type        = string
   default     = ""

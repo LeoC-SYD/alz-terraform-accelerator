@@ -35,6 +35,17 @@ variable "root_parent_management_group_id" {
   description = "This is the id of the management group that the ALZ hierarchy will be nested under, will default to the Tenant Root Group"
 }
 
+variable "quadrigram" {
+  type        = string
+  default     = ""
+  nullable    = false
+  description = "Optional 4-character lowercase alphanumeric customer/tenant identifier. Exposed as the $${quadrigram} built-in replacement."
+  validation {
+    condition     = var.quadrigram == "" || can(regex("^[a-z0-9]{4}$", var.quadrigram))
+    error_message = "The quadrigram must be exactly 4 lowercase alphanumeric characters (a-z, 0-9), or an empty string."
+  }
+}
+
 variable "custom_replacements" {
   type = object({
     names                      = optional(map(string), {})

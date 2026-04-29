@@ -8,6 +8,7 @@ module "config" {
   subscription_id_management      = var.subscription_ids["management"]
   subscription_id_security        = try(var.subscription_ids["security"], "")
   root_parent_management_group_id = var.root_parent_management_group_id
+  quadrigram                      = var.quadrigram
 
   custom_replacements = var.custom_replacements
 
